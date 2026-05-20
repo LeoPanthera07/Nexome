@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Best Practices -->
+  <title>Nexome — Intelligent Biological Report Platform</title>
+  <meta name="description" content="Nexome is a publication-quality transcriptomics report and interpretation platform that turns differentially expressed genes into structured literature-backed reports.">
+  <meta name="author" content="Nexome Genomics">
+  <meta name="theme-color" content="#0a0f1d">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Font Awesome Icons for Interactive Feel -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Premium Glassmorphic Authentication Portal -->
+  <div id="auth-container" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">NEXOME</div>
+        <div class="auth-subtitle">Intelligent Biological Report Platform</div>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h3><i class="fa-solid fa-right-to-bracket"></i> Sign In to Platform</h3>
+        <div class="auth-error-msg" id="loginError" style="display: none;"></div>
+        
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" id="loginUsername" placeholder="e.g. bioinformatician" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+        </button>
+        
+        <div class="auth-switch">
+          Need a research account? <a href="#" id="switchToRegister">Create Account</a>
+        </div>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <h3><i class="fa-solid fa-user-plus"></i> Create Researcher Account</h3>
+        <div class="auth-error-msg" id="registerError" style="display: none;"></div>
+        
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-address-card input-icon"></i>
+            <input type="text" id="registerName" placeholder="e.g. Dr. Sarah Chen" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerUsername">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input type="text" id="registerUsername" placeholder="e.g. sarah_chen" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="registerPassword" placeholder="Min. 6 characters" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+        
+        <div class="auth-switch">
+          Already have a research account? <a href="#" id="switchToLogin">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Application Wrapper -->
+  <div id="app-container" style="display: none;">
+
+    <!-- Premium Application Header -->
+    <header class="app-header" id="mainHeader">
+      <div class="brand-section">
+        <div class="brand-logo" id="logoText">NEXOME</div>
+        <span class="brand-badge" id="versionBadge">MVP v1.0</span>
+        <div class="brand-tagline" id="taglineText">Intelligent Biological Report Platform</div>
+      </div>
+      
+      <div class="user-badge" id="userAccountBadge">
+        <div class="user-avatar" id="userInitials">SC</div>
+        <div class="user-info" id="userNameText">Dr. Sarah Chen</div>
+        <button class="logout-btn" id="logoutBtn" title="Logout Session">
+          <i class="fa-solid fa-power-off"></i>
+        </button>
+      </div>
+    </header>
+
+  <!-- Main Grid Workspace -->
+  <main class="workspace-container" id="workspaceGrid">
+    
+    <!-- Sidebar Left: Historical Analysis Runs -->
+    <section class="sidebar" id="sidebarPanel" aria-label="Analysis History Sidebar">
+      <h2><i class="fa-solid fa-folder-tree"></i> Project History</h2>
+      
+      <button class="new-analysis-btn" id="newAnalysisBtn">
+        <i class="fa-solid fa-plus"></i> New Analysis Run
+      </button>
+      
+      <div class="history-list" id="historyListContainer" role="list">
+        <!-- Rendered dynamically by app.js -->
+        <div style="color:var(--text-muted); text-align:center; font-size:0.85rem; margin-top:2rem;">
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading project runs...
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Panel Right -->
+    <section class="main-panel" id="mainPanelContent" aria-label="Main Workspace Board">
+      
+      <!-- 1. Dashboard: Ingestion & Upload View -->
+      <article class="dashboard-section" id="dashboardView">
+        <h1 style="display:none;">Nexome Biological Report Platform</h1> <!-- SEO Single h1 -->
+        <h2><i class="fa-solid fa-dna" style="color:var(--color-primary);"></i> Submit Transcriptomics Run</h2>
+        
+        <div class="upload-card" id="uploadCardForm">
+          <form id="ingestionForm" class="upload-grid">
+            
+            <!-- File Upload Zone -->
+            <div class="upload-zone-wrapper">
+              <div class="form-group" style="margin-bottom: 0.75rem;">
+                <label>Differential Expression Gene (DEG) File</label>
+              </div>
+              <div class="upload-zone" id="dropZone" role="button" tabIndex="0" aria-label="Upload DEG File Zone">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <div class="upload-text" id="dropZoneText">Drag & Drop DEG File Here</div>
+                <div class="upload-subtext">Supports CSV or TSV (Gene Symbol, logFC, pValue)</div>
+                <input type="file" id="degFileInput" name="degFile" class="upload-input" accept=".csv,.tsv">
+              </div>
+              <!-- File Preview Info -->
+              <div id="filePreviewInfo" style="margin-top:0.75rem; display:none; background:var(--bg-card); padding:0.6rem 1rem; border-radius:var(--border-radius-sm); border:1px solid var(--border-color); font-size:0.8rem; font-family:var(--font-family-mono); color:var(--color-secondary);">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Experiment Metadata Cues -->
+            <div class="metadata-form">
+              <div class="form-row">
+                <div class="form-group" style="width: 100%;">
+                  <label for="organismSelect">Organism Species</label>
+                  <select id="organismSelect" name="organism" required>
+                    <option value="Human (Homo sapiens)" selected>Human (Homo sapiens)</option>
+                    <option value="Mouse (Mus musculus)">Mouse (Mus musculus)</option>
+                    <option value="Zebrafish (Danio rerio)">Zebrafish (Danio rerio)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Collapsible Advanced Study Metadata (Optional) -->
+              <details class="advanced-metadata-details" style="margin-top: 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); background: var(--bg-body-dark);">
+                <summary style="padding: 0.75rem 1rem; font-size: 0.85rem; font-weight: 600; color: var(--color-secondary); cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none;">
+                  <span><i class="fa-solid fa-sliders" style="margin-right: 0.5rem; color: var(--color-primary);"></i> Advanced Biological Metadata (Optional)</span>
+                  <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; transition: transform 0.2s;"></i>
+                </summary>
+                
+                <div style="padding: 1rem; border-top: 1px solid var(--border-color);">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="tissueInput">Tissue/Cell Type</label>
+                      <input type="text" id="tissueInput" name="tissue" placeholder="e.g. MCF-7 Cells, Microglia">
+                    </div>
+                    <div class="form-group">
+                      <label for="conditionInput">Experimental Condition</label>
+                      <input type="text" id="conditionInput" name="condition" placeholder="e.g. Treatment Response">
+                    </div>
+                  </div>
+
+                  <div class="form-row" style="margin-top: 0.75rem;">
+                    <div class="form-group">
+                      <label for="diseaseInput">Associated Disease</label>
+                      <input type="text" id="diseaseInput" name="disease" placeholder="e.g. Breast Cancer, Inflammation">
+                    </div>
+                    <div class="form-group">
+                      <label for="treatmentInput">Treatment/Intervention</label>
+                      <input type="text" id="treatmentInput" name="treatment" placeholder="e.g. Estradiol, LPS exposure">
+                    </div>
+                  </div>
+
+                  <div class="form-row" style="margin-top: 0.75rem;">
+                    <div class="form-group" style="width: 100%;">
+                      <label for="experimentTypeSelect">Experiment Type</label>
+                      <select id="experimentTypeSelect" name="experimentType">
+                        <option value="RNA-Seq Transcriptomics">RNA-Seq Transcriptomics</option>
+                        <option value="Single-Cell RNA-Seq (scRNA)">Single-Cell RNA-Seq (scRNA)</option>
+                        <option value="Bulk Transcriptomic Array">Bulk Transcriptomic Array</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="form-actions" style="margin-top: 1.25rem;">
+                <button type="submit" class="submit-btn" id="submitAnalysisBtn">
+                  <i class="fa-solid fa-gear"></i> Queue Analysis
+                </button>
+              </div>
+            </div>
+            
+          </form>
+        </div>
+
+        <!-- Pre-bundled Biological Seed Datasets -->
+        <div class="samples-card" id="samplesCardDeck">
+          <h3><i class="fa-solid fa-vial"></i> Explore with Pre-loaded Sample Datasets</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.25rem;">
+            No experimental datasets handy? Click any high-fidelity biological sample below to download and inspect. You can immediately upload it to see Nexome's literature mapping in action.
+          </p>
+          <div class="samples-grid">
+            
+            <div class="sample-button" id="sampleMcf7" role="button">
+              <div class="sample-details">
+                <span class="sample-name">MCF-7 Breast Cancer</span>
+                <span class="sample-desc">Estrogen Response CSV (TP53, ESR1, p21)</span>
+              </div>
+              <i class="fa-solid fa-file-csv sample-download-icon"></i>
+            </div>
+
+            <div class="sample-button" id="sampleMicroglia" role="button">
+              <div class="sample-details">
+                <span class="sample-name">Microglia Neuroinflammation</span>
+                <span class="sample-desc">Mouse LPS Activation CSV (NF-kB, TREM2, TNF)</span>
+              </div>
+              <i class="fa-solid fa-file-csv sample-download-icon"></i>
+            </div>
+
+            <div class="sample-button" id="sampleCardiac" role="button">
+              <div class="sample-details">
+                <span class="sample-name">Zebrafish Cardiac Regeneration</span>
+                <span class="sample-desc">Myocardial Resection Study TSV (GATA4, TBX5)</span>
+              </div>
+              <i class="fa-solid fa-file-excel sample-download-icon"></i>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Loading State: Asynchronous Job queue tracking -->
+      <article class="processing-container" id="processingView" style="display:none;">
+        <div class="spinner-cube" id="spinnerCube">
+          <div class="face-front"></div>
+          <div class="face-back"></div>
+          <div class="face-left"></div>
+          <div class="face-right"></div>
+          <div class="face-top"></div>
+          <div class="face-bottom"></div>
+        </div>
+        <div class="processing-title" id="processingTitleText">Analyzing Experimental Folds...</div>
+        <div class="processing-phase" id="processingPhaseText">Normalizing Gene Identifiers...</div>
+        
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-pct" id="progressPercentage">30%</div>
+      </article>
+
+      <!-- 3. Dynamic Biological Interpretation Report -->
+      <article class="report-container" id="reportView" style="display:none;">
+        
+        <!-- Report Action Toolbar -->
+        <div class="report-toolbar" id="reportActionToolbar">
+          <div class="report-title-section">
+            <h3 id="reportTitleHeader">Biological Interpretation Report</h3>
+            <p id="reportSubheader">ID: report_8acb21d | CREATED: 2026-05-20T10:00:00Z</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="btn-secondary" id="closeReportBtn"><i class="fa-solid fa-chevron-left"></i> Dashboard</button>
+            <button class="btn-primary" id="exportPdfBtn"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+          </div>
+        </div>
+
+        <!-- Key metrics board -->
+        <div class="summary-grid" id="reportSummaryGrid">
+          <div class="metric-card total">
+            <span class="metric-label">Total Input Genes</span>
+            <span class="metric-value" id="valTotalGenes">16</span>
+          </div>
+          <div class="metric-card up">
+            <span class="metric-label">Significant Up-regulated</span>
+            <span class="metric-value" id="valUpRegulated">8</span>
+          </div>
+          <div class="metric-card down">
+            <span class="metric-label">Significant Down-regulated</span>
+            <span class="metric-value" id="valDownRegulated">6</span>
+          </div>
+          <div class="metric-card review">
+            <span class="metric-label">Needs Annotation Review</span>
+            <span class="metric-value" id="valNeedsReview">2</span>
+          </div>
+        </div>
+
+        <!-- Executive Summary Card -->
+        <div class="executive-summary-card" id="executiveSummaryBlock">
+          <h4><i class="fa-solid fa-lightbulb"></i> Executive Summary</h4>
+          <p id="executiveSummaryText">
+            Analysis of transcriptomic signature reveals strong induction of Estrogen Receptor...
+          </p>
+        </div>
+
+        <!-- Visual Plots row -->
+        <div class="plots-grid" id="plotsLayout">
+          
+          <div class="plot-card">
+            <h4><i class="fa-solid fa-chart-line"></i> Volcano Plot (-log₁₀ p-val vs log₂FC)</h4>
+            <div class="plot-container" id="volcanoPlotContainer">
+              <!-- Rendered as responsive SVG by charts.js -->
+            </div>
+          </div>
+
+          <div class="plot-card">
+            <h4><i class="fa-solid fa-diagram-project"></i> Top Pathway Enrichment</h4>
+            <div class="plot-container" id="pathwayChartContainer">
+              <!-- Rendered as responsive SVG by charts.js -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Synthesized Literature Review Narrative -->
+        <div class="narrative-card" id="narrativeSection">
+          <h4><i class="fa-solid fa-book-open-reader"></i> Literature-Backed Pathway Interpretation</h4>
+          <div class="narrative-content" id="narrativeContentText">
+            <!-- Populated dynamically with academic text & citations -->
+          </div>
+        </div>
+
+        <!-- Ranked Drivers list -->
+        <div class="drivers-card" id="driversSection">
+          <h4><i class="fa-solid fa-ranking-star"></i> Ranked Candidate Biological Drivers</h4>
+          <div style="overflow-x:auto;">
+            <table class="drivers-table" id="driversTable">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Gene Symbol</th>
+                  <th>Functional Characterization</th>
+                  <th>log₂ Fold Change</th>
+                  <th>p-Value</th>
+                  <th>Biological Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="driversTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Per-Gene Expandable Cards Title -->
+        <div class="gene-cards-title" id="geneCardsSectionTitle">
+          <i class="fa-solid fa-dna"></i> High-Fidelity Gene-Level Annotations
+        </div>
+
+        <!-- Per-Gene Expandable Cards Grid -->
+        <div class="gene-cards-grid" id="geneCardsContainer">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Evidence References Panel -->
+        <div class="references-panel" id="referencesSection">
+          <h4><i class="fa-solid fa-quote-right"></i> Literature Curation & References</h4>
+          <div class="ref-list" id="referencesList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+  </div>
+
+  <!-- External Script Dependencies -->
+  <script src="js/proteinViewer.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
